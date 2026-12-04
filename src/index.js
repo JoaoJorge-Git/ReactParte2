@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 
 import App from './App';
+import Note from './components/Note';
 
 
 const notes = [
@@ -18,7 +19,7 @@ const notes = [
   },
   {
     id: 3,
-    contetnt: 'GET e POST são os métodos mais importantes do protocolo HTTP',
+    content: 'GET e POST são os métodos mais importantes do protocolo HTTP',
     important: true
   }
 ]
