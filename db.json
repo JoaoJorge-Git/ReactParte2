@@ -1,0 +1,35 @@
+{
+  "notes": [
+    {
+      "id": "1",
+      "content": "HTML é fácil teste hook",
+      "important": true
+    },
+    {
+      "id": "2",
+      "content": "O navegador só pode executar JavaScript",
+      "important": true
+    },
+    {
+      "id": "3",
+      "content": "GET e POST são os métodos mais importantes do protocolo HTTP",
+      "important": true
+    },
+    {
+      "content": "teste ",
+      "important": true,
+      "id": "UwiPD7wfCSY"
+    },
+    {
+      "content": "",
+      "important": true,
+      "id": "lO5kehMtYNI"
+    },
+    {
+      "content": "teste2",
+      "important": true,
+      "id": "kYg9GhIEh1A"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
