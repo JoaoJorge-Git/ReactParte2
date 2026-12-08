@@ -15,6 +15,7 @@
 // Desde o React 17, o JSX não exige mais `import React from 'react'`.
 import ReactDOM from 'react-dom/client'
 import App from './App'
+import './index.css'
 
 // Os imports abaixo só são usados pelos exemplos comentados.
 // Se quiser testar algum deles, descomente o import junto.

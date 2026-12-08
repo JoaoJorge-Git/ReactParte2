@@ -65,12 +65,15 @@
 
 import { useState, useEffect } from 'react'
 import Note from './components/Note'
+import Notification from './components/alert'
 import noteService from './services/notes' // Única parte do app que fala com o servidor
+import './index.css'
 
 const App = () => {
   const [notes, setNotes] = useState([])
   const [newNote, setNewNote] = useState('')
   const [showAll, setShowAll] = useState(true)
+  const [errorMessage, setErrorMessage] = useState('Algum erro ocorreu')
 
   // ---------------------------------------------------------------------------
   // EFEITO (useEffect): buscar dados do servidor
@@ -100,6 +103,15 @@ const App = () => {
       .update(id, changedNote)
       .then(returnedNote => {
         setNotes(notes.map(note => note.id !== id ? note : returnedNote))
+      })
+      .catch(error => {
+        setErrorMessage(
+          `A nota '${note.content}' ja foi removida do servidor`
+        )
+        setTimeout(() => {
+          setErrorMessage(null)
+        }, 5000)
+        setNotes(notes.filter(n => n.id !== id))
       })
   }
 
@@ -157,10 +169,8 @@ const App = () => {
   return (
     <div>
       <h1>Notes</h1>
-
+      <Notification message={errorMessage} />
       <div>
-        {/* Inverte showAll a cada clique. O texto do botão mostra o que
-            será exibido DEPOIS do clique. */}
         <button onClick={() => setShowAll(!showAll)}>
           show {showAll ? 'important' : 'all'}
         </button>
@@ -168,12 +178,16 @@ const App = () => {
 
       <ul>
         {/* map transforma cada objeto nota em um componente <Note>.
+            Cada <Note> já devolve o seu próprio <li className='note'>,
+            então o map fica direto dentro do <ul>.
             A prop `key` é obrigatória em listas: ela ajuda o React a saber
             qual item mudou, entrou ou saiu. Use um valor único e estável,
             como o id, e evite usar o índice do array. */}
         {notesToShow.map(note =>
-          <Note key={note.id} note={note} 
-          toggleImportanceOf={() => toggleImportanceOf(note.id)}
+          <Note
+            key={note.id}
+            note={note}
+            toggleImportanceOf={() => toggleImportanceOf(note.id)}
           />
         )}
       </ul>

@@ -6,6 +6,16 @@ const getAll = () => {
     return request.then(response => response.data)
 }
 
+/*const getAll = () => {
+    const request = axios.get(baseURL)
+    const nonExisting = {
+        id: 10000,
+        content: 'This not is not saved to server',
+        important: true,
+    }
+    return request.then(response => response.data.concat(nonExisting))
+}*/
+
 const create = newObject => {
     const request = axios.post(baseURL, newObject)
     return request.then(response => response.data)
